@@ -1,21 +1,11 @@
 import {
   useState,
-  type ChangeEvent,
-  type Dispatch,
-  type SubmitEvent,
+  type ChangeEvent, type SubmitEvent
 } from "react";
 import { v4 as uuidV4 } from "uuid";
 import { categories } from "../data/categories";
 import type { Activity } from "../types";
-import type {
-  ActivityActions,
-  ActivityState,
-} from "../reducers/activity-reducer";
-
-type FormProps = {
-  dispatch: Dispatch<ActivityActions>;
-  state: ActivityState;
-};
+import { useActivity } from "../hooks/useActivity";
 
 const createInitialState = (selectedActivity?: Activity): Activity =>
   selectedActivity
@@ -27,7 +17,9 @@ const createInitialState = (selectedActivity?: Activity): Activity =>
         calories: 0,
       };
 
-const Form = ({ dispatch, state }: FormProps) => {
+const Form = () => {
+  const { state, dispatch } = useActivity();
+
   const selectedActivity = state.activities.find(
     (activity) => activity.id === state.activeId,
   );
